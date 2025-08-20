@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"os"
 
 	"github.com/ethereum/go-ethereum/ethclient"
 	"github.com/spf13/cobra"
@@ -46,8 +47,10 @@ func init() {
 
 func checkPrivateGeth() error {
 	fmt.Println("--- Checking Private Ethereum Node (Geth on AWS) ---")
-	// ‼️ 替換成您自己的 EC2 IP 地址
-	rpcURL := "http://3.107.53.141:8545"
+	rpcURL := os.Getenv("PRIVATE_GETH_URL")
+	if rpcURL == "" {
+		return fmt.Errorf("❌ 環境變數 PRIVATE_GETH_URL 未設定")
+	}
 
 	client, err := ethclient.Dial(rpcURL)
 	if err != nil {
@@ -63,8 +66,10 @@ func checkPrivateGeth() error {
 
 func checkSepolia() error {
 	fmt.Println("--- Checking Ethereum Sepolia Testnet (Alchemy) ---")
-	// ‼️ 替換成您自己的 Alchemy Sepolia RPC URL
-	rpcURL := "https://eth-sepolia.g.alchemy.com/v2/XbntNgX7s1mZmd5rzkJ8AA6Y2INN87wN"
+	rpcURL := os.Getenv("ALCHEMY_SEPOLIA_URL")
+	if rpcURL == "" {
+		return fmt.Errorf("❌ 環境變數 ALCHEMY_SEPOLIA_URL 未設定")
+	}
 
 	client, err := ethclient.Dial(rpcURL)
 	if err != nil {
@@ -80,8 +85,10 @@ func checkSepolia() error {
 
 func checkBitcoin() error {
 	fmt.Println("--- Checking Bitcoin Testnet (Alchemy) ---")
-	// ‼️ 替換成您自己的 Alchemy 比特幣 RPC URL
-	rpcURL := "https://bitcoin-testnet.g.alchemy.com/v2/XbntNgX7s1mZmd5rzkJ8AA6Y2INN87wN"
+	rpcURL := os.Getenv("ALCHEMY_BITCOIN_URL")
+	if rpcURL == "" {
+		return fmt.Errorf("❌ 環境變數 ALCHEMY_BITCOIN_URL 未設定")
+	}
 
 	requestBody, _ := json.Marshal(map[string]interface{}{"jsonrpc": "2.0", "id": 1, "method": "getblockcount", "params": []interface{}{}})
 	resp, err := http.Post(rpcURL, "application/json", bytes.NewBuffer(requestBody))
@@ -101,8 +108,10 @@ func checkBitcoin() error {
 
 func checkArbitrum() error {
 	fmt.Println("--- Checking Arbitrum Sepolia Testnet (Alchemy) ---")
-	// ‼️ 替換成您自己的 Alchemy Arbitrum Sepolia RPC URL
-	rpcURL := "https://arb-sepolia.g.alchemy.com/v2/XbntNgX7s1mZmd5rzkJ8AA6Y2INN87wN"
+	rpcURL := os.Getenv("ALCHEMY_ARBITRUM_URL")
+	if rpcURL == "" {
+		return fmt.Errorf("❌ 環境變數 ALCHEMY_ARBITRUM_URL 未設定")
+	}
 
 	client, err := ethclient.Dial(rpcURL)
 	if err != nil {

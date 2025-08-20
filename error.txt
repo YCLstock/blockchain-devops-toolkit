@@ -1,3 +1,0 @@
-PS D:\AI\block_chain\blockchain-devops-toolkit> go run . test --url http://3.107.53.141:8545
-# github.com/YCLstock/blockchain-toolkit/cmd
-cmd\test.go:22:29: syntax error: unexpected . in parameter list; possibly missing comma or )

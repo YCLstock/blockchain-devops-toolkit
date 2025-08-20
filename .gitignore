@@ -21,3 +21,7 @@ go.work.sum
 # Local development tools
 /blockchain-devops-toolkit
 /blockchain-devops-toolkit.exe
+
+# Environment variables file
+# Contains sensitive information, should not be committed.
+.env
